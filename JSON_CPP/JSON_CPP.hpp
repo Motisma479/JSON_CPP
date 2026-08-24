@@ -2,8 +2,7 @@
 #include <cassert>
 #include <cstddef>
 #include <filesystem>
-#include <fstream>
-#include <iostream>
+#include <iosfwd>
 #include <memory>
 #include <string>
 #include <utility>

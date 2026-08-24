@@ -1,4 +1,9 @@
 #include "JSON_CPP.hpp"
+#include <algorithm>
+#include <cctype>
+#include <fstream>
+#include <iostream>
+#include <sstream>
 
 #pragma region value_t
 
