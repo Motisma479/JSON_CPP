@@ -175,8 +175,11 @@ value_t& value_t::operator[](int index)
 {
     if (std::holds_alternative<array_t>(*this))
         return *(std::get<array_t>(*this).at(index));
-    else if (std::holds_alternative<object_t>(*this))
+    
+    if (std::holds_alternative<object_t>(*this))
         return *(std::get<object_t>(*this).at(index).second);
+
+    throw std::runtime_error("operator [] on an invalid type");
 }
 
 std::size_t value_t::Size() const
@@ -300,8 +303,11 @@ value_t& value_t::Proxy::operator[](int index)
 
     if (std::holds_alternative<array_t>(*(it->second)))
         return *(std::get<array_t>(*(it->second)).at(index));
-    else if (std::holds_alternative<object_t>(*(it->second)))
+    
+    if (std::holds_alternative<object_t>(*(it->second)))
         return *(std::get<object_t>(*(it->second)).at(index).second);
+    
+    throw std::runtime_error("operator [] on an invalid type");
 }
 
 std::pair<std::string, value_ptr> value_t::Proxy::NestedObjectCreator(std::vector<const char*> keyHistory)
@@ -545,8 +551,11 @@ value_t& JSON::operator [] (int index)
 {
     if (std::holds_alternative<array_t>(value_))
         return *(std::get<array_t>(value_).at(index));
-    else if (std::holds_alternative<object_t>(value_))
+    
+    if (std::holds_alternative<object_t>(value_))
         return *(std::get<object_t>(value_).at(index).second);
+    
+    throw std::runtime_error("operator [] on an invalid type");
 }
 
 value_t JSON::Get()

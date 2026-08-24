@@ -77,6 +77,7 @@ struct value_t : std::variant<
 
     std::size_t Size() const;
 };
+inline const value_t defaultValueT = nullptr;
 
 class JSON
 {
