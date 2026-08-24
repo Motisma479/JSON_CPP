@@ -29,7 +29,7 @@ value_t::operator bool() const
 }
 value_t::operator std::nullptr_t() const
 {
-    return std::get<nullptr_t>(*this);
+    return std::get<std::nullptr_t>(*this);
 }
 value_t::operator object_t() const
 {
@@ -509,7 +509,7 @@ JSON::JSON(array_t _v) : value_(_v) {}
 
 JSON::JSON(object_t _v) : value_(_v) {}
 
-JSON::JSON(nullptr_t _v) : value_(_v) {}
+JSON::JSON(std::nullptr_t _v) : value_(_v) {}
 
 JSON::JSON(std::initializer_list<JSON> init)
 {

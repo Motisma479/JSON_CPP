@@ -112,7 +112,7 @@ public:
     JSON(const std::string& _v);
     JSON(array_t _v);
     JSON(object_t _v);
-    JSON(nullptr_t _v);
+    JSON(std::nullptr_t _v);
     JSON(std::initializer_list<JSON> init);
 #pragma endregion
 
