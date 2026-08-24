@@ -359,7 +359,7 @@ std::string JSON::ParseString(std::istream& in)
             switch (esc) {
             case '"': result += '"'; break;
             case '\\': result += '\\'; break;
-            case '/': result += '\/'; break;
+            case '/': result += '/'; break;
             case 'b': result += '\b'; break;
             case 'f': result += '\f'; break;
             case 'n': result += '\n'; break;
