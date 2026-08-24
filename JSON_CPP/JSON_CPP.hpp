@@ -1,10 +1,14 @@
 #pragma once
 #include <cassert>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <string>
+#include <utility>
 #include <variant>
+#include <vector>
 
 #define jpp_assert(expr, msg) assert(( (void)(msg), (expr) ))
 
